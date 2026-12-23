@@ -5,7 +5,8 @@ segundos cada, com o mesmo critério do modo "Aprenda os sinais" (o sinal precis
 ser reconhecido por 0,35 s seguidos). Entre as tentativas não é preciso abaixar a
 mão, mas o sinal tem de ser desfeito: a próxima só começa quando o sistema deixa
 de ler a letra. No fim gera um CSV com uma linha por
-tentativa. A imagem da câmera não é gravada nem enviada.
+tentativa; quem não terminar pode baixar um arquivo incompleto pelo link discreto
+no fim da tela, sem perder o que fez. A imagem da câmera não é gravada nem enviada.
 
 - `reconhecedor.js`: o método de `Assets/ReconhecedorLibras.cs`. Conferido contra
   o C# em 790 casos (706 parados, 84 com movimento), com decisões iguais em todos,

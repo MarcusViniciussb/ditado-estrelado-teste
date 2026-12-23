@@ -27,6 +27,26 @@ if (guardado?.tentativas) {
   $("retomar-nome").textContent = guardado.perfil.nome;
   $("retomar-feito").textContent = guardado.tentativas.length + " de " + total + " tentativas";
 }
+
+// Ultima opcao: quem nao vai terminar envia o que fez. O teste continua guardado.
+const mostrarParcial = t => {
+  const n = t.tentativas.length;
+  document.querySelectorAll(".parcial").forEach(b => { b.hidden = n < TENTATIVAS || n >= total; });
+};
+document.querySelectorAll(".parcial").forEach(b => {
+  b.onclick = () => {
+    interromper = "pausa";     // a tentativa em andamento nao conta
+    teste ??= guardado;
+    const feitas = Math.floor(teste.tentativas.length / TENTATIVAS);
+    if (!confirm("Você já fez " + feitas + " de " + LETRAS.length + " letras. O teste completo ajuda muito mais a pesquisa.\n\n"
+      + "Se for só cansaço ou falta de tempo, clique em Cancelar. Você pode fechar a página e continuar outro dia, "
+      + "de onde parou, neste mesmo aparelho.\n\nBaixar um arquivo incompleto mesmo assim?")) return;
+    alert("Arquivo salvo em Downloads: " + baixar() + ". Envie-o para quem passou este link a você.\n\n"
+      + "O teste continua guardado aqui, se puder terminar depois.");
+  };
+});
+if (guardado?.tentativas) mostrarParcial(guardado);
+
 $("b-descartar").onclick = () => {
   if (!confirm("O teste em andamento será apagado deste aparelho. Continuar?")) return;
   localStorage.removeItem(CHAVE);
@@ -151,6 +171,7 @@ function marcar(letra) {
     if (t) { li.className = t.aceita ? "sim" : "nao"; li.ariaLabel = t.aceita ? "reconhecida" : "não reconhecida"; }
     return li;
   }));
+  mostrarParcial(teste);
   $("progresso").textContent = "Letra " + (LETRAS.indexOf(letra) + 1) + " de " + LETRAS.length;
 }
 
@@ -283,7 +304,7 @@ function arquivo() {
     : '"' + String(v ?? "").replace(/^[=+\-@]/, "'$&").replaceAll('"', '""') + '"';
   const texto = "\uFEFF" + [colunas, ...linhas].map(l => l.map(campo).join(";")).join("\r\n");
   const nome = p.nome.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
-  return new File([texto], "teste_" + nome + "_" + teste.fim.slice(0, 10) + ".csv", { type: "text/csv" });
+  return new File([texto], (teste.fim ? "teste_" : "teste_incompleto_") + nome + "_" + (teste.fim ?? new Date().toISOString()).slice(0, 10) + ".csv", { type: "text/csv" });
 }
 
 function baixar() {
@@ -291,6 +312,7 @@ function baixar() {
   a.href = URL.createObjectURL(f); a.download = f.name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   $("recado-fim").textContent = "Arquivo salvo em Downloads: " + f.name + ". Anexe-o no WhatsApp ou no e-mail.";
+  return f.name;
 }
 
 function terminar() {

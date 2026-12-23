@@ -19,6 +19,7 @@ input, select { font:inherit; color:var(--texto); background:#18204f; border:1px
 button { font:inherit; font-weight:600; min-height:46px; padding:10px 20px; border-radius:10px; border:1px solid var(--borda);
   background:transparent; color:var(--texto); cursor:pointer; }
 button.principal { background:var(--amarelo); border-color:var(--amarelo); color:#1c1c1c; }
+button.discreto { display:block; min-height:0; margin:28px auto 0; padding:6px 10px; border:0; font-size:.85rem; font-weight:400; color:var(--fraco); text-decoration:underline; }
 button:disabled { opacity:.5; cursor:default; }
 :focus-visible { outline:3px solid #7cc7ff; outline-offset:2px; }
 .botoes { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
