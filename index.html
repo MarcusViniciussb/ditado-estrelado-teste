@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ditado Estrelado: teste de reconhecimento</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><strong>Ditado Estrelado</strong><span id="progresso"></span></header>
+
+<main>
+<section id="tela-inicio" class="cartao">
+  <h1>Teste de reconhecimento de sinais</h1>
+  <p>Você vai fazer as 27 letras do alfabeto manual em Libras diante da câmera, cinco vezes cada uma.
+     O sistema mostra o sinal, conta o tempo e anota sozinho se reconheceu.</p>
+  <ul>
+    <li>Leva cerca de 30 minutos. Dá para pausar e continuar depois, neste mesmo aparelho.</li>
+    <li>Use a <strong>mão direita</strong>, em um lugar bem iluminado.</li>
+    <li>Entre as tentativas, basta relaxar os dedos e refazer o sinal, sem abaixar a mão. Descanse o braço entre uma letra e outra.</li>
+    <li>Não precisa saber Libras: basta imitar a figura.</li>
+    <li>Uma letra não reconhecida também é um resultado. O teste avalia o sistema, não você.</li>
+  </ul>
+  <p class="aviso"><strong>Privacidade:</strong> a imagem da câmera é processada no seu aparelho e não é
+     gravada nem enviada. O arquivo final contém só o que você preencher abaixo, o tipo de aparelho e os números do teste.</p>
+
+  <div id="retomar" hidden>
+    <p>Há um teste em andamento de <strong id="retomar-nome"></strong> (<span id="retomar-feito"></span>).</p>
+    <div class="botoes">
+      <button id="b-retomar" class="principal">Continuar o teste</button>
+      <button id="b-descartar">Começar outro</button>
+    </div>
+  </div>
+
+  <form id="perfil">
+    <label>Nome <input name="nome" required maxlength="80" autocomplete="name"></label>
+    <label>Faixa etária
+      <select name="idade" required><option value="">Escolha</option>
+        <option>18 a 29</option><option>30 a 39</option><option>40 a 49</option><option>50 a 59</option><option>60 ou mais</option></select></label>
+    <label>Mão dominante
+      <select name="mao" required><option value="">Escolha</option><option>Direita</option><option>Esquerda</option><option>Ambas</option></select></label>
+    <label>Conhecimento de Libras
+      <select name="libras" required><option value="">Escolha</option>
+        <option>Nenhum</option><option>Só o alfabeto manual</option><option>Básico</option><option>Intermediário</option><option>Fluente</option></select></label>
+    <label class="marcar"><input type="checkbox" name="aceite" required>
+      Faço parte da equipe da pesquisa, aceito participar e autorizo o uso destes resultados e do perfil acima no artigo científico.</label>
+    <button id="b-ligar" class="principal" disabled>Ligar a câmera</button>
+  </form>
+</section>
+
+<section id="tela-teste" hidden>
+  <div class="lado">
+    <div class="moldura"><canvas id="camera" width="640" height="480"></canvas>
+      <div id="contagem" aria-hidden="true"></div>
+      <p id="sem-mao" hidden>Mão não encontrada</p></div>
+    <div class="cartao figura">
+      <div class="letra"><span id="letra"></span><small id="tipo"></small></div>
+      <img id="sinal" alt="">
+    </div>
+  </div>
+  <div class="cartao controle">
+    <p id="recado" role="status" aria-live="polite"></p>
+    <div class="tempo"><i id="barra"></i></div>
+    <ol id="marcas" aria-label="Resultado das cinco tentativas"></ol>
+    <div class="botoes">
+      <button id="b-seguir" class="principal"></button>
+      <button id="b-pausar" hidden>Pausar</button>
+      <button id="b-pular" hidden>Não consigo fazer este sinal</button>
+    </div>
+  </div>
+</section>
+
+<section id="tela-fim" class="cartao" hidden>
+  <h1>Teste concluído. Obrigado!</h1>
+  <p>Falta só um passo: <strong>envie o arquivo de resultados</strong> para quem passou este link a você.</p>
+  <div class="botoes">
+    <button id="b-enviar" class="principal">Enviar o arquivo</button>
+    <button id="b-baixar">Baixar o arquivo</button>
+  </div>
+  <p id="recado-fim" role="status"></p>
+  <table><thead><tr><th>Letras</th><th>Reconhecidas</th><th>Taxa</th></tr></thead><tbody id="resumo"></tbody></table>
+  <div id="por-letra"></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

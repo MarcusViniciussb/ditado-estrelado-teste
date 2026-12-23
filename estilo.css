@@ -1,0 +1,48 @@
+:root { --fundo:#141b45; --cartao:#212a62; --borda:#3a4690; --texto:#f3f5ff; --fraco:#b9c1ea;
+  --amarelo:#ffd84d; --verde:#3ddc84; --vermelho:#ff8b8b; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--fundo); color:var(--texto); font:17px/1.5 system-ui,"Segoe UI",sans-serif; }
+header { display:flex; justify-content:space-between; gap:16px; padding:12px 20px; color:var(--amarelo); }
+header span { color:var(--fraco); font-variant-numeric:tabular-nums; }
+main { max-width:1280px; margin:0 auto; padding:0 16px 32px; }
+.cartao { background:var(--cartao); border:1px solid var(--borda); border-radius:14px; padding:20px 24px; }
+#tela-inicio, #tela-fim { max-width:680px; margin:0 auto; }
+h1 { margin:0 0 8px; font-size:1.6rem; line-height:1.25; text-wrap:balance; }
+.aviso { padding:12px 14px; border-radius:10px; background:#18204f; color:var(--fraco); font-size:.95rem; }
+form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+form label { display:grid; gap:4px; font-size:.95rem; color:var(--fraco); }
+form .marcar { grid-column:1/-1; display:flex; gap:10px; align-items:flex-start; color:var(--texto); }
+form .marcar input { flex:none; width:20px; height:20px; margin:2px 0 0; }
+form button { grid-column:1/-1; }
+input, select { font:inherit; color:var(--texto); background:#18204f; border:1px solid var(--borda); border-radius:8px; padding:10px; width:100%; }
+button { font:inherit; font-weight:600; min-height:46px; padding:10px 20px; border-radius:10px; border:1px solid var(--borda);
+  background:transparent; color:var(--texto); cursor:pointer; }
+button.principal { background:var(--amarelo); border-color:var(--amarelo); color:#1c1c1c; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid #7cc7ff; outline-offset:2px; }
+.botoes { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.lado { display:grid; grid-template-columns:3fr 2fr; gap:14px; }
+.moldura { position:relative; border-radius:14px; overflow:hidden; background:#000; border:4px solid var(--borda); display:flex; }
+.moldura.certo { border-color:var(--verde); } .moldura.errado { border-color:var(--vermelho); }
+#camera { width:100%; height:auto; max-height:62vh; object-fit:contain; transform:scaleX(-1); }
+#contagem { position:absolute; inset:0; display:grid; place-items:center; font-size:7rem; font-weight:800; text-shadow:0 4px 24px #000; pointer-events:none; }
+#sem-mao { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); margin:0; padding:4px 12px; border-radius:8px; background:#000b; white-space:nowrap; }
+.figura { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; }
+.letra { display:flex; align-items:baseline; gap:12px; } .letra span { font-size:3.6rem; font-weight:800; line-height:1; }
+.letra small { color:var(--fraco); font-size:1rem; }
+#sinal { width:100%; max-width:320px; aspect-ratio:1; }
+.controle { margin-top:14px; }
+#recado { margin:0 0 10px; font-size:1.2rem; font-weight:600; min-height:1.5em; }
+.tempo { height:10px; border-radius:5px; background:#18204f; overflow:hidden; } .tempo i { display:block; height:100%; width:0; background:var(--amarelo); }
+#marcas { display:flex; gap:8px; list-style:none; padding:0; margin:14px 0 0; }
+#marcas li { width:44px; height:44px; border-radius:10px; border:2px solid var(--borda); display:grid; place-items:center; font-weight:700; color:var(--fraco); }
+#marcas .sim { background:var(--verde); border-color:var(--verde); color:#06240f; } #marcas .nao { border-color:var(--vermelho); color:var(--vermelho); }
+table { width:100%; border-collapse:collapse; margin-top:12px; font-variant-numeric:tabular-nums; } th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--borda); }
+#por-letra { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; } #por-letra span { padding:4px 10px; border-radius:8px; background:#18204f; }
+@media (max-width:720px) {
+  form { grid-template-columns:1fr; } .cartao { padding:16px; }
+  .lado { grid-template-columns:1fr 1fr; gap:8px; } #camera { max-height:44vh; }
+  .letra span { font-size:2.4rem; } .letra { flex-direction:column; align-items:center; gap:0; } .letra small { font-size:.85rem; }
+  #contagem { font-size:4rem; } #recado { font-size:1.05rem; } #sem-mao { font-size:.8rem; }
+}
